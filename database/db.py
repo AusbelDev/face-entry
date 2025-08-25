@@ -4,5 +4,5 @@ import os
 
 DB_URL = os.getenv("DB_URL", "sqlite:///face_entry.db")
 engine = create_engine(DB_URL, echo=False, future=True)
-SessionLocal = sessionmaker(bind_engine, autoflush=False, autocommit=False, future=True)
+SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False, future=True)
 Base = declarative_base()

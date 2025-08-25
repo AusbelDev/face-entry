@@ -17,7 +17,7 @@ class CameraWorker(threading.Thread):
         self._known = load_known_embeddings()
 
     def run(self):
-        cap = cv2.VideoCapture(self.canera_index)
+        cap = cv2.VideoCapture(self.camera_index)
         if not cap.isOpened():
             print("[!] Cannot open camera")
             return
@@ -29,7 +29,7 @@ class CameraWorker(threading.Thread):
             if self.on_frame:
                 self.on_frame(frame)
             now = time.time()
-            if (now - last_time) * 1000 >= self.poll.ms:
+            if (now - last_time) * 1000 >= self.poll_ms:
                 last_time = now
                 try:
                     emb = compute_embedding(frame)

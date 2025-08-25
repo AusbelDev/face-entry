@@ -1,9 +1,9 @@
-from sqlalchemy import Colum, Integer, String, Boolean, DateTime, ForeignKey, Float, Text
+from sqlalchemy import Column, Integer, String, Boolean, DateTime, ForeignKey, Float, Text
 from sqlalchemy.orm import relationship
 from datetime import datetime
 from .db import Base
 
-clase Member(Base):
+class Member(Base):
     __tablename__ = "members"
     id = Column(Integer, primary_key=True)
     name = Column(String(120), nullable=False)
@@ -19,7 +19,7 @@ clase Member(Base):
 class MemberEmbedding(Base):
     __tablename__ = "member_embeddings"
     id = Column(Integer, primary_key=True)
-    member_id = Column(Integer, ForeignKey("members_id", ondelete="CASCADE"))
+    member_id = Column(Integer, ForeignKey("members.id", ondelete="CASCADE"))
     embedding = Column(Text, nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow)
     member = relationship("Member", back_populates="embeddings")
@@ -34,4 +34,4 @@ class AccessLog(Base):
     source = Column(String(64), nullable=True)
     note = Column(String(255), nullable=True)
 
-    member = relationship("Member", back_populates"logs")
+    member = relationship("Member", back_populates="logs")

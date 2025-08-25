@@ -12,7 +12,7 @@ def cosine_similarity(a: np.ndarray, b: np.ndarray) -> float:
     return float(np.dot(a,b) / denom)
 
 def compute_embedding(img, detector_backend="retinaface") -> np.ndarray:
-    rep = DeepFace.represent(imp_path=img, detector_backend=detector_backend, model_name="Facenet")
+    rep = DeepFace.represent(img_path=img, detector_backend=detector_backend, model_name="Facenet")
     emb = np.array(rep[0]["embedding"], dtype=np.float32)
     return emb
 
