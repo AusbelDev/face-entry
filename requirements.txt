@@ -1,0 +1,7 @@
+flet>=0.23.2
+opencv-python>=4.10
+deepface>=0.0.93
+numpy>=1.26
+SQLAlchemy>=2.0
+python-dotenv>=1.0
+pillow>=10.3
